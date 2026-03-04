@@ -3,8 +3,6 @@ from aiogram import BaseMiddleware
 from aiogram.types import TelegramObject
 from typing import Callable, Awaitable, Any
 
-from app.storage.db import async_session_maker
-
 
 class DbSessionMiddleware(BaseMiddleware):
     async def __call__(
@@ -13,6 +11,8 @@ class DbSessionMiddleware(BaseMiddleware):
         event: TelegramObject,
         data: dict[str, Any],
     ) -> Any:
+        # import here - after init_db() is called
+        from app.storage.db import async_session_maker
         async with async_session_maker() as session:
             data["db"] = session
             return await handler(event, data)

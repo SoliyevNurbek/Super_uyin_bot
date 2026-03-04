@@ -3,3 +3,4 @@ super_bot/.env
 super_bot/super_bot/.env
 venv/
 __pycache__/
+.venv

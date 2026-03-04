@@ -24,8 +24,8 @@ async def admin_panel(message: Message, db, is_admin: bool):
         f"👤 Users: <b>{users_count}</b>\n"
         f"🧾 Transactions: <b>{tx_count}</b>\n\n"
         "Buyruqlar:\n"
-        "• /ban <tg_id>\n"
-        "• /unban <tg_id>"
+        "• /ban [tg_id]\n"
+        "• /unban [tg_id]"
     )
 
 @router.message(lambda m: (m.text or "").startswith("/ban"))
